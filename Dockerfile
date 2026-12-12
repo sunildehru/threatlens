@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build ------------------------------------------------------------------
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 COPY packages/core/package.json packages/core/
@@ -14,7 +14,7 @@ RUN npm run build -w @threatlens/web && npm run build -w @threatlens/server
 
 # ---- runtime ----------------------------------------------------------------
 # The server is a single self-contained bundle; no node_modules needed at runtime.
-FROM node:24-alpine
+FROM node:25-alpine
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=8787 \
