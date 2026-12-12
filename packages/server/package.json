@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@threatlens/core": "*",
-    "express": "^4.21.2",
+    "express": "^5.3.0",
     "node-html-parser": "^9.0.20"
   }
 }
